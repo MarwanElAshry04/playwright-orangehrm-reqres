@@ -9,6 +9,9 @@ export class PimPage {
     readonly firstNameInput: Locator;
     readonly lastNameInput: Locator;
     readonly requiredFieldErrors: Locator;
+    readonly employeeListTab: Locator;
+    readonly employeeNameSearchInput: Locator;
+    readonly searchButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -18,6 +21,9 @@ export class PimPage {
         this.firstNameInput = page.getByPlaceholder('First Name');
         this.lastNameInput = page.getByPlaceholder('Last Name');
         this.requiredFieldErrors = page.getByText('Required', { exact: true });
+        this.employeeListTab = page.getByRole('link', { name: 'Employee List' });
+        this.employeeNameSearchInput = page.locator('.oxd-input-group', { hasText: 'Employee Name' }).getByPlaceholder('Type for hints...');
+        this.searchButton = page.getByRole('button', { name: 'Search' });
     }
 
     async openAddEmployeeForm() {
@@ -31,6 +37,12 @@ export class PimPage {
         await this.saveEmployeeButton.click();
 
     }
+
+    async searchEmployeeByName(employeeName: string) {
+        await this.employeeListTab.click();
+        await this.employeeNameSearchInput.fill(employeeName);
+        await this.searchButton.click();
+}
 
 
 }

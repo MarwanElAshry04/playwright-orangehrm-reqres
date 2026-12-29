@@ -19,3 +19,15 @@ test('add employee requires a name, then saves successefully', async ({ page, pi
     await expect(pimPage.firstNameInput).toHaveValue('Testing');
     await expect(pimPage.lastNameInput).toHaveValue(uniqueLastName);
 });
+
+test('search finds a newly added employee', async ({ page, pimPage }) => {
+    const uniqueLastName = `Employee${Date.now()}`;
+
+    await pimPage.openAddEmployeeForm();
+    await pimPage.addEmployee('Testing', uniqueLastName);
+    await expect(page).toHaveURL(/viewPersonalDetails/);
+
+    await pimPage.searchEmployeeByName(uniqueLastName);
+    await expect(page.getByText('(1) Record Found')).toBeVisible();
+    await expect(page.getByRole('row').filter({ hasText: uniqueLastName })).toHaveCount(1);
+});
