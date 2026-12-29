@@ -31,3 +31,4 @@ test('search finds a newly added employee', async ({ page, pimPage }) => {
     await expect(page.getByText('(1) Record Found')).toBeVisible();
     await expect(page.getByRole('row').filter({ hasText: uniqueLastName })).toHaveCount(1);
 });
+
