@@ -6,6 +6,8 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly dashboardHeading: Locator;
+  readonly userMenu: Locator;
+  readonly logoutMenuItem: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -13,6 +15,8 @@ export class LoginPage {
     this.passwordInput = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.dashboardHeading = page.getByRole('heading', { name: 'Dashboard' });
+    this.userMenu = page.locator('.oxd-userdropdown-tab');
+    this.logoutMenuItem = page.getByRole('menuitem', { name: 'Logout' })
   }
 
   async open() {
@@ -28,4 +32,10 @@ export class LoginPage {
   async expectLoggedIn() {
     await expect(this.dashboardHeading).toBeVisible();
   }
+  
+  async logout() {
+    await this.userMenu.click();
+    await this.logoutMenuItem.click();
+  }
+
 }

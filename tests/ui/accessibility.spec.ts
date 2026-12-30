@@ -45,3 +45,12 @@ test('employee list has no new accessibility violations', async ({ page }, testI
   const newViolationRules = await findNewAccessibilityViolations(page, testInfo, knownEmployeeListRules);
   expect(newViolationRules).toEqual([]);
 });
+
+test('add employee form has no new accessibility violations', async ({ page, pimPage }, testInfo) => {
+  await page.goto('/web/index.php/pim/addEmployee', { waitUntil: 'domcontentloaded' });
+  await expect(pimPage.firstNameInput).toBeVisible();
+
+  const knownAddEmployeeRules = ['button-name', 'color-contrast', 'html-has-lang', 'label', 'list'];  
+  const newViolationRules = await findNewAccessibilityViolations(page, testInfo, knownAddEmployeeRules);
+  expect(newViolationRules).toEqual([]);
+});

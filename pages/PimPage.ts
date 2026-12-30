@@ -12,6 +12,8 @@ export class PimPage {
     readonly employeeListTab: Locator;
     readonly employeeNameSearchInput: Locator;
     readonly searchButton: Locator;
+    readonly personalDetailsSaveButton: Locator;
+    readonly confirmDeleteButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -24,6 +26,8 @@ export class PimPage {
         this.employeeListTab = page.getByRole('link', { name: 'Employee List' });
         this.employeeNameSearchInput = page.locator('.oxd-input-group', { hasText: 'Employee Name' }).getByPlaceholder('Type for hints...');
         this.searchButton = page.getByRole('button', { name: 'Search' });
+        this.personalDetailsSaveButton = page.locator('form').filter({ has: this.lastNameInput }).getByRole('button', { name: 'Save' });
+        this.confirmDeleteButton = page.getByRole('button', { name: 'Yes, Delete' });
     }
 
     async openAddEmployeeForm() {
@@ -39,10 +43,15 @@ export class PimPage {
     }
 
     async searchEmployeeByName(employeeName: string) {
-        await this.employeeListTab.click();
+        await this.pimMenu.click();
         await this.employeeNameSearchInput.fill(employeeName);
         await this.searchButton.click();
 }
 
+    async deleteEmployeeByName(employeeName: string) {
+        const employeeRow = this.page.getByRole('row').filter({ hasText: employeeName });
+        await employeeRow.getByRole('button').first().click();
+        await this.confirmDeleteButton.click();
+}
 
 }
